@@ -1,57 +1,72 @@
-# 🚀 Black Opps - Platform Engineer
+# 👋 Hi, I'm Jonathan Wambugu (Black Opps)
 
-**Platform Engineer | Microservices Architecture | Multi-Cloud Certified (OCI, AWS) | FastAPI | Docker**  
+## 🚀 Platform Engineer | Microservices Architect | Cloud Certified (OCI, AWS)
+
 📍 Nairobi, Kenya | 🌍 Available for Remote Platform/Backend Roles
 
-![Python](https://img.shields.io/badge/Python-3.12-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.128.0-green)
-![Docker](https://img.shields.io/badge/Docker-Ready-blue)
-![Microservices](https://img.shields.io/badge/Microservices-11_Service_Mesh-purple)
-![OCI](https://img.shields.io/badge/OCI-4x_Certified-red)
-![AWS](https://img.shields.io/badge/AWS-5x_Badges-orange)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+[![GitHub followers](https://img.shields.io/github/followers/Black-opps?label=Follow&style=social)](https://github.com/Black-opps)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue)](https://www.linkedin.com/in/jonathan-wambugu-a7b92991/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-black--opps.github.io-purple)](https://black-opps.github.io)
+[![Docs](https://img.shields.io/badge/Docs-mpesa--docs-blue)](https://black-opps.github.io/mpesa-docs/)
 
 ---
 
-## 📋 About Me
+## 🏗️ What I Build
 
-I'm a **Platform Engineer** based in Nairobi, Kenya, specializing in **microservices architecture, API gateways, and fintech analytics platforms**. I hold **4 Oracle Cloud certifications**, **5 AWS badges**, and have built an **11-microservice SaaS analytics platform** from the ground up.
+I design and build **production-scale SaaS platforms** using microservices architecture, API gateways, and cloud-native patterns.
 
-🔗 **Live Portfolio:** [https://black-opps.github.io](https://black-opps.github.io)  
-📖 **Platform Documentation:** [https://black-opps.github.io/mpesa-docs/](https://black-opps.github.io/mpesa-docs/)
+### Architecture Overview
 
----
+```text
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           🎨 FRONTEND LAYER                                 │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                    React Dashboard (Port 3000)                       │   │
+│  │                      Tenant UI · Analytics Views                     │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────┬───────────────────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           ⚡ EDGE / GATEWAY LAYER                           │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                    API Gateway (Port 9000)                           │   │
+│  │         JWT Validation · Rate Limiting · Circuit Breakers           │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────┬───────────────────────────────────────┘
+                                      │
+              ┌───────────────────────┼───────────────────────┐
+              │                       │                       │
+              ▼                       ▼                       ▼
+┌─────────────────────────┐ ┌─────────────────────────┐ ┌─────────────────────────┐
+│   🔐 CORE IDENTITY      │ │   📊 ANALYTICS          │ │   👥 TENANT              │
+│   ┌─────────────────┐   │ │   ┌─────────────────┐   │ │   ┌─────────────────┐   │
+│   │ Auth Service    │   │ │   │ Analytics API   │   │ │   │ Tenant Service  │   │
+│   │ (Port 8001)     │   │ │   │ (Port 8000)     │   │ │   │ (Port 8002)     │   │
+│   │ JWT Issuance    │   │ │   │ Aggregations    │   │ │   │ Org Isolation   │   │
+│   │ User Management │   │ │   │ Reports & KPIs  │   │ │   │ Member Roles    │   │
+│   └─────────────────┘   │ │   └─────────────────┘   │ │   └─────────────────┘   │
+└─────────────────────────┘ └───────────┬─────────────┘ └─────────────────────────┘
+                                        │
+                    ┌───────────────────┼───────────────────┐
+                    │                   │                   │
+                    ▼                   ▼                   ▼
+            ┌───────────────┐   ┌───────────────┐   ┌───────────────┐
+            │ Parser        │   │ Categorizer   │   │ Cashflow      │
+            │ (Port 8004)   │   │ (Port 8009)   │   │ (Port 8005)   │
+            │ Statement     │   │ ML Classify   │   │ Trend Detect  │
+            │ Ingestion     │   │ Rule Engine   │   │ Forecasting   │
+            └───────────────┘   └───────────────┘   └───────────────┘
 
-## 🏗️ Platform Architecture
-
-### Current Platform: 11-Microservice Analytics SaaS
-
-\`\`\`
-┌─────────────────────────────────────────────────────────────┐
-│ React Dashboard (3000) │
-└─────────────────────────────┬───────────────────────────────┘
-│
-┌─────────────────────────────▼───────────────────────────────┐
-│ API Gateway (9000) │
-│ JWT Validation · Rate Limiting · Circuit Breakers │
-└─────────────────────────────┬───────────────────────────────┘
-│
-┌─────────────────────┼─────────────────────┐
-│ │ │
-┌───────▼────────┐ ┌───────▼────────┐ ┌───────▼────────┐
-│ Auth Service │ │Analytics Service│ │ Tenant Service │
-│ (8001) │ │ (8000) │ │ (8002) │
-└────────────────┘ └────────────────┘ └────────────────┘
-│
-┌───────────────┼───────────────┐
-│ │ │
-┌─────▼─────┐ ┌─────▼─────┐ ┌─────▼─────┐
-│ Parser │ │Categorizer│ │ Cashflow │
-│ (8004) │ │ (8009) │ │ (8005) │
-└───────────┘ └───────────┘ └───────────┘
-\`\`\`
-
----
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         💰 BILLING & INTEGRATIONS                          │
+│  ┌───────────────┐   ┌───────────────┐   ┌───────────────┐                  │
+│  │ Billing       │   │ Payment       │   │ Webhook       │                  │
+│  │ (Port 8008)   │──▶│ M-PESA Daraja │◀──│ (Port 8010)   │                 │
+│  │ Subscriptions │   │ STK Push      │   │ Event Delivery│                  │
+│  │ Invoicing     │   │ Callbacks     │   │ Integrations  │                  │
+│  └───────────────┘   └───────────────┘   └───────────────┘                  │
+└─────────────────────────────────────────────────────────────────────────────┘
 
 **11-Microservice SaaS Architecture** with gateway orchestration and tenant isolation.
 
@@ -217,3 +232,4 @@ This portfolio is open source under the MIT License.
 _"4x Oracle Certified · 5x AWS Badges · Building production microservices from Kenya"_
 
 ![Profile Views](https://komarev.com/ghpvc/?username=Black-opps&color=00ff00&style=flat)
+```
